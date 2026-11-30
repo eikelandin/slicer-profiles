@@ -16,11 +16,11 @@ git archive "$commit" | tar -x -C "$tmp/w"
 # Everything below runs from the archive of the commit, never from the working tree, and from the stock tree
 # pinned in its upstream.lock.toml, which is what manifest.json records: no override, no installed slicer.
 unset SLICER_PROFILES_BAMBU
-python3 "$tmp/w/src/fetch.py" >/dev/null
+uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/fetch.py" >/dev/null
 (cd "$tmp/w" && scripts/build.sh --no-install >/dev/null)
-python3 "$tmp/w/src/lint.py" "$tmp/w/out"
+uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/lint.py" "$tmp/w/out"
 rm -rf dist
-python3 "$tmp/w/src/release.py" "$version" "$commit" "$epoch" "$tmp/w/out" dist
+uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/release.py" "$version" "$commit" "$epoch" "$tmp/w/out" dist
 ls -l dist
 if [[ "${2:-}" == "--publish" ]]; then
   notes=${3:?--publish needs the release notes file}

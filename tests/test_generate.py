@@ -1,5 +1,7 @@
 """H3C generator rules that need no stock profiles."""
 
+import json
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
@@ -74,6 +76,20 @@ def test_parent_must_serve_every_claimed_printer() -> None:
     generate.compatible(parent, "P", ["Bambu Lab H3C 0.4 nozzle"])
     with pytest.raises(ValueError, match=r"not compatible with \['Bambu Lab H3C 0.2 nozzle'\]"):
         generate.compatible(parent, "P", ["Bambu Lab H3C 0.4 nozzle", "Bambu Lab H3C 0.2 nozzle"])
+
+
+def test_printer_field_of_the_wrong_type_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "h3c.json"
+    _ = path.write_text(json.dumps({**PRINTER, "styles": {"Strong": {"0.4": {"wall_loops": True}}}}), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"h3c\.json: .*\nstyles\.Strong\.`0\.4`\.wall_loops\.str\n"):
+        _ = generate.printer(path)
+
+
+def test_filament_field_of_the_wrong_shape_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / "filaments.json"
+    _ = path.write_text(json.dumps({"X PLA": {"material": "PLA", "notes": "", "s": {}, "temp": 215}}), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"filaments\.json: .*\nX PLA\.temp\n"):
+        _ = generate.filaments(path)
 
 
 def test_committed_config_names_a_parent_for_every_filament_and_nozzle() -> None:

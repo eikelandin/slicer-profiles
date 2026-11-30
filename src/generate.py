@@ -12,7 +12,9 @@ H3C this replaces plan item SE9 (owner, 2026-11-04).
 import json
 import sys
 from pathlib import Path
-from typing import NotRequired, TypedDict, cast
+from typing import NotRequired, TypedDict
+
+from pydantic import ConfigDict, TypeAdapter, ValidationError, with_config
 
 from resolve import Preset, Value, resolve, source
 from targets import preset_version
@@ -23,9 +25,11 @@ VENDOR = "BBL"
 # Keys Bambu Studio defines (src/libslic3r/PrintConfig.cpp at v02.09.01.70) that its stock files leave out;
 # both are single values (coString, coBool), so they are written as one string.
 EXTRA_KEYS = {"filament_notes", "independent_support_layer_height"}
-type Values = dict[str, str | int | float]
+# A plain alias: pydantic 2.14 drops strict mode for a `type` alias used twice in one model (a bool passes as int).
+Values = dict[str, str | int | float]
 
 
+@with_config(ConfigDict(strict=True, extra="forbid"))
 class Printer(TypedDict):
     """config/h3c.json: the printer, its nozzles and the stock parents to build on."""
 
@@ -38,6 +42,7 @@ class Printer(TypedDict):
     variants: dict[str, Values]  # variant -> changed keys, on every nozzle and style
 
 
+@with_config(ConfigDict(strict=True, extra="forbid"))
 class Filament(TypedDict):
     """One entry of config/filaments.json."""
 
@@ -47,14 +52,23 @@ class Filament(TypedDict):
     nozzles: NotRequired[list[str]]  # the nozzles this filament is made for; default: all of the printer's
 
 
-def printer() -> Printer:
+def _read[T](kind: type[T], path: Path) -> T:
+    """Read and validate one config file; an error names the file and the field."""
+    try:
+        return TypeAdapter(kind).validate_json(path.read_bytes())
+    except ValidationError as e:
+        msg = f"{path.name}: {e}"
+        raise ValueError(msg) from e
+
+
+def printer(path: Path = CONFIG / "h3c.json") -> Printer:
     """Read config/h3c.json."""
-    return cast("Printer", json.loads((CONFIG / "h3c.json").read_text(encoding="utf-8")))
+    return _read(Printer, path)
 
 
-def filaments() -> dict[str, Filament]:
+def filaments(path: Path = CONFIG / "filaments.json") -> dict[str, Filament]:
     """Read config/filaments.json."""
-    return cast("dict[str, Filament]", json.loads((CONFIG / "filaments.json").read_text(encoding="utf-8")))
+    return _read(dict[str, Filament], path)
 
 
 def process_jobs(p: Printer) -> list[tuple[str, str, str]]:

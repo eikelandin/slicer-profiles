@@ -4,7 +4,9 @@ version = "0.2.0"
 description = "Bambu Studio user presets for the Bambu Lab H3C, generated from data on the stock parents."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pydantic==2.14.4",
+]
 
 [dependency-groups]
 dev = [

@@ -30,15 +30,15 @@ if (( install )); then
     exit 1
   fi
   # Before out/ is removed: v0.1.0 install manifests have no checksums and compare with the last build.
-  python3 src/install.py check bambu ${force[@]+"${force[@]}"}
+  uv run --locked --no-dev python src/install.py check bambu ${force[@]+"${force[@]}"}
 fi
 
 rm -rf out
-python3 src/generate.py out
-python3 src/lint.py out
+uv run --locked --no-dev python src/generate.py out
+uv run --locked --no-dev python src/lint.py out
 if (( ! install )); then
   echo "Generated into ./out (not installed)."
   exit 0
 fi
-python3 src/install.py install bambu out/bambu "$BAMBU_USER"
+uv run --locked --no-dev python src/install.py install bambu out/bambu "$BAMBU_USER"
 echo "Restart Bambu Studio to load the presets."
