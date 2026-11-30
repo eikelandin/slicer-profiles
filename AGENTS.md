@@ -1,6 +1,6 @@
 ## Commands
 
-- Python 3.12 or later on `PATH` (`pyproject.toml:6`): the scripts call `python3`. Install the pinned Python tools: `uv sync --locked`. Site: `npm ci --ignore-scripts --no-audit --no-fund` in `site/`.
+- Python 3.12 or later and uv on `PATH` (`pyproject.toml:6`): the scripts run the generators with `uv run --locked --no-dev`. Install the pinned Python tools: `uv sync --locked`. Site: `npm ci --ignore-scripts --no-audit --no-fund` in `site/`.
 - Lint and types: `uv run ruff check`, `uv run ruff format --check` (apply: `uv run ruff format`), `uv run basedpyright`.
 - Tests: `uv run pytest`. Generated presets against `tests/golden/`: `tests/check.sh` (fetches the pinned stock profiles itself); after an intended output change, `tests/check.sh --update` and review `git diff tests/golden`.
 - Repository checks: `uv run shellcheck scripts/*.sh tests/*.sh`, `uv run actionlint`, `uv run zizmor --format=github .github` (zizmor runs its online audits only when `GH_TOKEN`, `GITHUB_TOKEN` or `ZIZMOR_GITHUB_TOKEN` is set, [modes](https://docs.zizmor.sh/usage/#operating-modes); CI sets `GH_TOKEN`), `uv run typos`, `uv run reuse lint`.
