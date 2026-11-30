@@ -2,7 +2,7 @@
   "name": "slicer-profiles-site",
   "private": true,
   "description": "Docs site of slicer-profiles, built from ../docs",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "scripts": {
     "build": "docusaurus build",
     "start": "docusaurus start",

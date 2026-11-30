@@ -2,7 +2,7 @@ version = 1
 SPDX-PackageName = "slicer-profiles"
 SPDX-PackageDownloadLocation = "https://github.com/eikelandin/slicer-profiles"
 
-# Code, docs, the docs site and the manifest schema: MIT.
+# Code, docs, the docs site and the manifest schema: AGPL-3.0-or-later.
 [[annotations]]
 path = [
     "src/**",
@@ -29,14 +29,14 @@ path = [
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 eikelandin"
-SPDX-License-Identifier = "MIT"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
 
-# Repository widget: own code plus GitHub Octicons icon paths (https://github.com/primer/octicons), both MIT.
+# Repository widget: own code (AGPL-3.0-or-later) plus GitHub Octicons icon paths (https://github.com/primer/octicons, MIT).
 [[annotations]]
 path = "site/src/components/RepoWidget.tsx"
 precedence = "aggregate"
 SPDX-FileCopyrightText = ["2026 eikelandin", "2026 GitHub Inc."]
-SPDX-License-Identifier = "MIT"
+SPDX-License-Identifier = "AGPL-3.0-or-later AND MIT"
 
 # Own data: the tables and the generated presets (golden files, licensed like the release zip). Values
 # taken from maker data sheets, slicer stock profiles and filament databases are cited as third-party
