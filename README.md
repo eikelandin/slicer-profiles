@@ -35,7 +35,7 @@ Close Bambu Studio, then `scripts/build.sh` (or `--no-install` to only generate 
 
 ## Setup
 
-Linux with Python 3.12 or later, `bash` and `git` (on macOS, generating, checking and releasing work; installing does not, since the preset folders differ). The generator reads Bambu Studio's stock profiles: `SLICER_PROFILES_BAMBU` if set, else the installed app in `/opt/bambustudio-bin`. The presets are built for this release (`upstream.lock.toml`):
+Linux with Python 3.12 or later, [uv](https://docs.astral.sh/uv/), `bash` and `git` (on macOS, generating, checking and releasing work; installing does not, since the preset folders differ). The scripts run the generators with `uv run`, which installs their pinned dependencies from `uv.lock`. The generator validates `config/` and `upstream.lock.toml` when it reads them and stops with the file and field of a wrong value. It reads Bambu Studio's stock profiles: `SLICER_PROFILES_BAMBU` if set, else the installed app in `/opt/bambustudio-bin`. The presets are built for this release (`upstream.lock.toml`):
 
 | Slicer | Version | Stock profiles |
 |---|---|---|

@@ -13,7 +13,7 @@ git ls-files -z --cached --others --exclude-standard \
   | python3 -c 'import os, sys; sys.stdout.write("".join(p + "\0" for p in sys.stdin.read().split("\0") if p and os.path.lexists(p)))' \
   | tar --null -T - -cf - | tar -xf - -C "$tmp/w"
 # Use the pinned stock profiles (a no-op when cached); SLICER_PROFILES_* still win when set.
-python3 src/fetch.py >/dev/null
+uv run --locked --no-dev python src/fetch.py >/dev/null
 rm -rf "$tmp/w/out" "$tmp/w/tests/golden"
 (cd "$tmp/w" && scripts/build.sh --no-install >/dev/null)
 if [[ "${1:-}" == "--update" ]]; then
