@@ -51,7 +51,7 @@ module.exports = async () => ({
       ],
     },
     footer: {
-      copyright: "Code and docs MIT, data and presets CC0 1.0",
+      copyright: "Code and docs AGPL-3.0-or-later, data and presets CC0 1.0",
     },
   },
 });

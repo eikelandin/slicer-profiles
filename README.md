@@ -3,7 +3,7 @@
 [![Sponsor](https://img.shields.io/badge/Sponsor-eikelandin-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eikelandin)
 [![CI](https://github.com/eikelandin/slicer-profiles/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eikelandin/slicer-profiles/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/eikelandin/slicer-profiles/badge)](https://scorecard.dev/viewer/?uri=github.com/eikelandin/slicer-profiles)
-[![License: MIT code, CC0-1.0 data tables and presets](https://img.shields.io/badge/license-MIT%20code%20%2B%20CC0--1.0%20data-blue)](REUSE.toml)
+[![License: AGPL-3.0 code, CC0-1.0 data tables and presets](https://img.shields.io/badge/license-AGPL--3.0%20code%20%2B%20CC0--1.0%20data-blue)](REUSE.toml)
 [![Release](https://img.shields.io/github/v/release/eikelandin/slicer-profiles?sort=semver)](https://github.com/eikelandin/slicer-profiles/releases/latest)
 
 Generates Bambu Studio user presets for the Bambu Lab H3C from a few tables: third-party filaments on the H3C Generic parents for each nozzle, and print styles (Strong, MM-Support) on the stock print presets, so a change is made once in data and reaches every nozzle. Download the ready-made zip or generate your own.
@@ -59,7 +59,7 @@ zizmor runs its online audits only when `GH_TOKEN`, `GITHUB_TOKEN` or `ZIZMOR_GI
 
 | What | License |
 |---|---|
-| Code, docs, the docs site and the manifest schema (`src/`, `scripts/`, `tests/` except `tests/golden/`, `docs/`, `site/`, `schemas/`, workflows) | MIT, see [LICENSE](LICENSE) |
+| Code, docs, the docs site and the manifest schema (`src/`, `scripts/`, `tests/` except `tests/golden/`, `docs/`, `site/`, `schemas/`, workflows) | GNU Affero General Public License, version 3 or (at your option) any later version (AGPL-3.0-or-later), see [LICENSE](LICENSE). The GitHub Octicons icon paths in `site/src/components/RepoWidget.tsx` are MIT, see [LICENSES/MIT.txt](LICENSES/MIT.txt) |
 | Data (`config/`), the generated presets in the release zip and their copy in `tests/golden/`, `manifest.json` and `SHA256SUMS` | [CC0 1.0](LICENSES/CC0-1.0.txt) |
 
-`REUSE.toml` states the license of every file. Third-party material keeps its license: the presets name the slicers' stock presets as their parents and do not copy them, and values taken from makers' data sheets, the slicers' stock profiles and filament databases are cited, not relicensed. v0.1.0 and earlier releases stay MIT.
+`REUSE.toml` states the license of every file. Third-party material keeps its license: the presets name the slicers' stock presets as their parents and do not copy them, and values taken from makers' data sheets, the slicers' stock profiles and filament databases are cited, not relicensed. v0.2.0 and earlier releases stay MIT for their code, docs and schema.
