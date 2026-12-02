@@ -15,6 +15,9 @@ module.exports = async () => ({
   organizationName: "filamend",
   projectName: "filamend",
   trailingSlash: false,
+  // The logo files are served from the repository's brand/ folder, which scripts/logo/generate.py writes.
+  staticDirectories: ["../brand"],
+  favicon: "favicon.svg",
   // No link check: explicit, since Docusaurus defaults broken links (and from v4 anchors) to throw
   onBrokenLinks: "warn",
   onBrokenAnchors: "warn",
@@ -41,7 +44,9 @@ module.exports = async () => ({
   ],
   themeConfig: {
     navbar: {
-      title: "slicer-profiles",
+      title: "Filamend",
+      // empty alt: the title beside it names the site
+      logo: { alt: "", src: "mark-light.svg", srcDark: "mark-dark.svg" },
       items: [
         { to: "/docs/install", label: "Install", position: "left" },
         { to: "/docs/profiles", label: "What the presets do", position: "left" },
