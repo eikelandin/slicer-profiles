@@ -4,8 +4,7 @@
   "minPlugin": "0.3.0",
   "startLabel": "cl:ready-for-agent",
   "review": {
-    "reviewer": "eikelandin",
-    "soloOwner": true
+    "reviewer": "eikelandin"
   },
   "merge": {
     "allowed": true,
