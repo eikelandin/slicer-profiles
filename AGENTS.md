@@ -49,7 +49,7 @@
 ## Pointers
 
 - `docs/agents/`: the coordinator policy (`orchestration.json`), extra worker rules (`worker-rules.md`) and footgun docs. The site build excludes this folder (`site/docusaurus.config.js`).
-- Issue tracker: GitHub Issues of eikelandin/slicer-profiles. The `cl:*` labels steer agent work; `gh label list` shows what each means.
+- Issue tracker: GitHub Issues of filamend/filamend. The `cl:*` labels steer agent work; `gh label list` shows what each means.
 - Code and data layout: the Layout table in `README.md`. User docs: `docs/install.md`, `docs/profiles.md`, `docs/catalog.md`, `docs/experiments.md`.
 - Every new file needs a license entry in `REUSE.toml` (`uv run reuse lint`).
 - Commit subjects and pull request titles follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), as the history does.

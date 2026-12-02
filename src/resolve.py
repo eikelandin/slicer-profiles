@@ -24,7 +24,7 @@ from targets import load
 type Value = str | list[str]
 type Preset = dict[str, Value]
 
-# Profile folders of the installed slicers, the last choice of source(): SLICER_PROFILES_<TARGET> and the
+# Profile folders of the installed slicers, the last choice of source(): FILAMEND_<TARGET> and the
 # trees src/fetch.py pins come first.
 INSTALLED = {"bambu": "/opt/bambustudio-bin/resources/profiles"}
 INDEX_LISTS = ("machine_model_list", "process_list", "filament_list", "machine_list")
@@ -126,8 +126,8 @@ def _find(name: str, vendor: str, root: Path) -> tuple[str, Preset]:
 
 
 def source(target: str) -> Path:
-    """Stock profile folder of a target: SLICER_PROFILES_<TARGET>, else the tree src/fetch.py pinned, else the app."""
-    override = os.environ.get(f"SLICER_PROFILES_{target.upper()}")
+    """Stock profile folder of a target: FILAMEND_<TARGET>, else the tree src/fetch.py pinned, else the app."""
+    override = os.environ.get(f"FILAMEND_{target.upper()}")
     if override:
         return Path(override)
     pinned = tree_dir(load()[target]) / PROFILES

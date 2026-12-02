@@ -2,7 +2,7 @@
 """Fetch the stock profile trees pinned in upstream.lock.toml into a cache keyed by commit.
 
 Usage: fetch.py [TARGET ...]   (default: every target)
-Each tree lands in $SLICER_PROFILES_CACHE (default ~/.cache/slicer-profiles/upstream) as
+Each tree lands in $FILAMEND_CACHE (default ~/.cache/filamend/upstream) as
 <owner>__<repo>@<commit>, holding only the JSON files of resources/profiles. A fetch is accepted only when
 the checked-out commit, the git tree id of resources/profiles and every vendor index version match the
 lock; the cache is never committed or uploaded. src/resolve.py uses a fetched tree before an installed app.
@@ -24,7 +24,7 @@ PROFILES = "resources/profiles"
 
 def cache_root() -> Path:
     """Return the folder that holds the fetched trees."""
-    return Path(os.environ.get("SLICER_PROFILES_CACHE") or Path.home() / ".cache" / "slicer-profiles" / "upstream")
+    return Path(os.environ.get("FILAMEND_CACHE") or Path.home() / ".cache" / "filamend" / "upstream")
 
 
 def tree_dir(t: Target) -> Path:
@@ -94,14 +94,14 @@ def _clone(t: Target, work: Path) -> None:
 
 
 def main(argv: list[str]) -> int:
-    """Fetch and verify the requested targets; print one `SLICER_PROFILES_<TARGET>=<folder>` line each."""
+    """Fetch and verify the requested targets; print one `FILAMEND_<TARGET>=<folder>` line each."""
     lock = load()
     names = argv or list(NAMES)
     if unknown := [n for n in names if n not in lock]:
         print(f"unknown targets {unknown}; known: {', '.join(NAMES)}", file=sys.stderr)
         return 64
     for name in names:
-        print(f"SLICER_PROFILES_{name.upper()}={fetch(name, lock[name])}")
+        print(f"FILAMEND_{name.upper()}={fetch(name, lock[name])}")
     return 0
 
 

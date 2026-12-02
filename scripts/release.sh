@@ -15,7 +15,7 @@ mkdir "$tmp/w"
 git archive "$commit" | tar -x -C "$tmp/w"
 # Everything below runs from the archive of the commit, never from the working tree, and from the stock tree
 # pinned in its upstream.lock.toml, which is what manifest.json records: no override, no installed slicer.
-unset SLICER_PROFILES_BAMBU
+unset FILAMEND_BAMBU
 uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/fetch.py" >/dev/null
 (cd "$tmp/w" && scripts/build.sh --no-install >/dev/null)
 uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/lint.py" "$tmp/w/out"

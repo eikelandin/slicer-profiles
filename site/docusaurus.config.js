@@ -3,17 +3,17 @@
 
 const { repoFacts } = require("./scripts/repo-facts.mts");
 
-const repo = "eikelandin/slicer-profiles";
+const repo = "filamend/filamend";
 
 // An async config creator, so the build can read the repository facts first.
 /** @type {() => Promise<import('@docusaurus/types').Config>} */
 module.exports = async () => ({
-  title: "slicer-profiles",
+  title: "Filamend",
   tagline: "Bambu Studio presets for the Bambu Lab H3C: third-party filaments and print styles on the stock parents",
-  url: "https://eikelandin.github.io",
-  baseUrl: "/slicer-profiles/",
-  organizationName: "eikelandin",
-  projectName: "slicer-profiles",
+  url: "https://filamend.github.io",
+  baseUrl: "/filamend/",
+  organizationName: "filamend",
+  projectName: "filamend",
   trailingSlash: false,
   // No link check: explicit, since Docusaurus defaults broken links (and from v4 anchors) to throw
   onBrokenLinks: "warn",
@@ -32,7 +32,7 @@ module.exports = async () => ({
           routeBasePath: "docs",
           sidebarPath: false,
           // Docusaurus appends the page path relative to site/ ("../docs/install.md").
-          editUrl: "https://github.com/eikelandin/slicer-profiles/edit/main/site/",
+          editUrl: "https://github.com/filamend/filamend/edit/main/site/",
         },
         blog: false,
         theme: { customCss: "./src/css/repo-widget.css" },

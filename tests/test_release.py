@@ -43,7 +43,7 @@ def test_two_builds_are_byte_identical(out: Path, tmp_path: Path) -> None:
 
 def test_zip_entries_are_normalized(out: Path, tmp_path: Path) -> None:
     _ = release.build("v0.2.0", COMMIT, EPOCH, out, tmp_path / "d")
-    with zipfile.ZipFile(tmp_path / "d" / "slicer-profiles-bambu-v0.2.0.zip") as z:
+    with zipfile.ZipFile(tmp_path / "d" / "filamend-bambu-v0.2.0.zip") as z:
         infos = z.infolist()
     assert [i.filename for i in infos] == sorted(i.filename for i in infos)
     assert {i.date_time for i in infos} == {time.gmtime(EPOCH)[:6]}
@@ -89,7 +89,7 @@ def test_catalog_check_reports_a_missing_preset(out: Path, tmp_path: Path) -> No
 def test_notice_names_every_zip(out: Path, tmp_path: Path) -> None:
     _ = release.build("v0.2.0", COMMIT, EPOCH, out, tmp_path / "d")
     text = (tmp_path / "d" / "NOTICE.md").read_text(encoding="utf-8")
-    assert "| `slicer-profiles-bambu-v0.2.0.zip` | CC0-1.0 |" in text
+    assert "| `filamend-bambu-v0.2.0.zip` | CC0-1.0 |" in text
     assert "| `manifest.json`, `SHA256SUMS` | CC0-1.0 |" in text
     assert "| `manifest.schema.json`, this file | AGPL-3.0-or-later |" in text
     assert (release.ROOT / "LICENSE").read_text(encoding="utf-8") in text

@@ -27,8 +27,8 @@ if TYPE_CHECKING:
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = ROOT / "schemas" / "manifest.schema.json"
-REPOSITORY = "eikelandin/slicer-profiles"
-FORMAT = "slicer-profiles-release"
+REPOSITORY = "filamend/filamend"
+FORMAT = "filamend-release"
 type Entry = dict[str, str | int | None]
 _PRINTER = printer()
 # print preset name -> (nozzle, style, variant), from the generator's own job list
@@ -69,7 +69,7 @@ def describe(rel: str, data: bytes) -> Entry:
 def build(version: str, commit: str, epoch: int, out: Path, dist: Path) -> dict[str, object]:
     """Write the preset zip, manifest.json, its schema, NOTICE.md and SHA256SUMS into DIST; return the manifest."""
     dist.mkdir(parents=True, exist_ok=True)
-    name = f"slicer-profiles-{SLICER}-{version}.zip"
+    name = f"filamend-{SLICER}-{version}.zip"
     src = out / SLICER
     files = sorted(src.rglob("*.json"), key=str)
     write_zip(src, files, dist / name, epoch)
@@ -105,13 +105,13 @@ def _artifact(kind: str, name: str, dist: Path, version: str) -> Entry:
 
 def notice(version: str, commit: str) -> str:
     """Return NOTICE.md: the license of every release file."""
-    return f"""# Licenses of slicer-profiles {version}
+    return f"""# Licenses of Filamend {version}
 
 Built from https://github.com/{REPOSITORY} at commit `{commit}`.
 
 | File | License |
 |---|---|
-| `slicer-profiles-{SLICER}-{version}.zip` | {APP_LICENSE} |
+| `filamend-{SLICER}-{version}.zip` | {APP_LICENSE} |
 | `manifest.json`, `SHA256SUMS` | CC0-1.0 |
 | `manifest.schema.json`, this file | AGPL-3.0-or-later |
 

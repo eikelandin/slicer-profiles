@@ -1,7 +1,7 @@
 {
-  "name": "slicer-profiles-site",
+  "name": "filamend-site",
   "private": true,
-  "description": "Docs site of slicer-profiles, built from ../docs",
+  "description": "Docs site of Filamend, built from ../docs",
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "build": "docusaurus build",

@@ -1,18 +1,18 @@
 # slicer-profiles
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-eikelandin-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eikelandin)
-[![CI](https://github.com/eikelandin/slicer-profiles/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eikelandin/slicer-profiles/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/eikelandin/slicer-profiles/badge)](https://scorecard.dev/viewer/?uri=github.com/eikelandin/slicer-profiles)
+[![CI](https://github.com/filamend/filamend/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/filamend/filamend/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/filamend/filamend/badge)](https://scorecard.dev/viewer/?uri=github.com/filamend/filamend)
 [![License: AGPL-3.0 code, CC0-1.0 data tables and presets](https://img.shields.io/badge/license-AGPL--3.0%20code%20%2B%20CC0--1.0%20data-blue)](REUSE.toml)
-[![Release](https://img.shields.io/github/v/release/eikelandin/slicer-profiles?sort=semver)](https://github.com/eikelandin/slicer-profiles/releases/latest)
+[![Release](https://img.shields.io/github/v/release/filamend/filamend?sort=semver)](https://github.com/filamend/filamend/releases/latest)
 
-Generates Bambu Studio user presets for the Bambu Lab H3C from a few tables: third-party filaments on the H3C Generic parents for each nozzle, and print styles (Strong, MM-Support) on the stock print presets, so a change is made once in data and reaches every nozzle. Download the ready-made zip or generate your own.
+Filamend generates Bambu Studio user presets for the Bambu Lab H3C from a few tables: third-party filaments on the H3C Generic parents for each nozzle, and print styles (Strong, MM-Support) on the stock print presets, so a change is made once in data and reaches every nozzle. Download the ready-made zip or generate your own.
 
 v0.1.0 and earlier targeted the Snapmaker U1, Bambu Lab P2S and Qidi X-Max 4; those printers are no longer maintained, and their release stays available as history. OrcaSlicer returns as a target once a stable release ships H3C profiles.
 
 ## Download
 
-The zip is attached to each [release](https://github.com/eikelandin/slicer-profiles/releases/latest): [docs/install.md](docs/install.md). What the presets set: [docs/profiles.md](docs/profiles.md). Every preset: [docs/catalog.md](docs/catalog.md).
+The zip is attached to each [release](https://github.com/filamend/filamend/releases/latest): [docs/install.md](docs/install.md). What the presets set: [docs/profiles.md](docs/profiles.md). Every preset: [docs/catalog.md](docs/catalog.md).
 
 ## Layout
 
@@ -35,7 +35,7 @@ Close Bambu Studio, then `scripts/build.sh` (or `--no-install` to only generate 
 
 ## Setup
 
-Linux with Python 3.12 or later, [uv](https://docs.astral.sh/uv/), `bash` and `git` (on macOS, generating, checking and releasing work; installing does not, since the preset folders differ). The scripts run the generators with `uv run`, which installs their pinned dependencies from `uv.lock`. The generator validates `config/` and `upstream.lock.toml` when it reads them and stops with the file and field of a wrong value. It reads Bambu Studio's stock profiles: `SLICER_PROFILES_BAMBU` if set, else the installed app in `/opt/bambustudio-bin`. The presets are built for this release (`upstream.lock.toml`):
+Linux with Python 3.12 or later, [uv](https://docs.astral.sh/uv/), `bash` and `git` (on macOS, generating, checking and releasing work; installing does not, since the preset folders differ). The scripts run the generators with `uv run`, which installs their pinned dependencies from `uv.lock`. The generator validates `config/` and `upstream.lock.toml` when it reads them and stops with the file and field of a wrong value. It reads Bambu Studio's stock profiles: `FILAMEND_BAMBU` if set, else the installed app in `/opt/bambustudio-bin`. The presets are built for this release (`upstream.lock.toml`):
 
 | Slicer | Version | Stock profiles |
 |---|---|---|
@@ -53,7 +53,7 @@ uv run shellcheck scripts/*.sh tests/*.sh && uv run actionlint && uv run zizmor 
 
 zizmor runs its online audits only when `GH_TOKEN`, `GITHUB_TOKEN` or `ZIZMOR_GITHUB_TOKEN` is set ([operating modes](https://docs.zizmor.sh/usage/#operating-modes)); CI sets `GH_TOKEN`.
 
-`uv run python src/fetch.py` fetches the stock profiles pinned in `upstream.lock.toml` (only their JSON files, checked against the locked commit, tree and index version) into `~/.cache/slicer-profiles/upstream`. `tests/check.sh` fetches them, regenerates every preset and compares it with the readable golden files in `tests/golden/`; CI runs it, so no slicer has to be installed. After an intended change, run `tests/check.sh --update` and review `git diff tests/golden`.
+`uv run python src/fetch.py` fetches the stock profiles pinned in `upstream.lock.toml` (only their JSON files, checked against the locked commit, tree and index version) into `~/.cache/filamend/upstream`. `tests/check.sh` fetches them, regenerates every preset and compares it with the readable golden files in `tests/golden/`; CI runs it, so no slicer has to be installed. After an intended change, run `tests/check.sh --update` and review `git diff tests/golden`.
 
 ## License
 

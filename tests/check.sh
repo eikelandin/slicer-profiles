@@ -2,7 +2,7 @@
 # Regenerate every preset and compare it with the golden files in tests/golden/.
 #   tests/check.sh           compare; on a difference, show it and exit 1
 #   tests/check.sh --update  replace tests/golden/ after an intended change, then review `git diff tests/golden`
-# The stock profiles come from the trees src/fetch.py pinned (upstream.lock.toml), unless SLICER_PROFILES_* point
+# The stock profiles come from the trees src/fetch.py pinned (upstream.lock.toml), unless FILAMEND_* point
 # elsewhere, so a difference is a change of this repository, not of an installed slicer.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -12,7 +12,7 @@ mkdir "$tmp/w"
 git ls-files -z --cached --others --exclude-standard \
   | python3 -c 'import os, sys; sys.stdout.write("".join(p + "\0" for p in sys.stdin.read().split("\0") if p and os.path.lexists(p)))' \
   | tar --null -T - -cf - | tar -xf - -C "$tmp/w"
-# Use the pinned stock profiles (a no-op when cached); SLICER_PROFILES_* still win when set.
+# Use the pinned stock profiles (a no-op when cached); FILAMEND_* still win when set.
 uv run --locked --no-dev python src/fetch.py >/dev/null
 rm -rf "$tmp/w/out" "$tmp/w/tests/golden"
 (cd "$tmp/w" && scripts/build.sh --no-install >/dev/null)
