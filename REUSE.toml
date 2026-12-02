@@ -48,16 +48,25 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 eikelandin"
 SPDX-License-Identifier = "CC0-1.0"
 
-# The Filamend name and logo artwork: no open license (LICENSES/LicenseRef-Brand.txt).
+# The Filamend name and logo artwork, and the logo generator, which embeds the logo geometry: no open license
+# (LICENSES/LicenseRef-Brand.txt).
 [[annotations]]
-path = "brand/**"
+path = ["brand/**", "scripts/logo/generate.py"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 eikelandin"
 SPDX-License-Identifier = "LicenseRef-Brand"
 
-# Figtree, the wordmark's font (https://github.com/erikdkennedy/figtree), and its license text.
+# Figtree, the logo's font (https://github.com/erikdkennedy/figtree), and its license text.
 [[annotations]]
-path = ["scripts/logo/Figtree*.ttf", "scripts/logo/OFL.txt"]
+path = ["scripts/logo/Figtree*.ttf", "scripts/logo/OFL-Figtree.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2022 The Figtree Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
+# Instrument Sans, the social preview's tagline font (https://github.com/Instrument/instrument-sans), and its
+# license text.
+[[annotations]]
+path = ["scripts/logo/InstrumentSans*.ttf", "scripts/logo/OFL-InstrumentSans.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2022 The Instrument Sans Project Authors"
 SPDX-License-Identifier = "OFL-1.1"

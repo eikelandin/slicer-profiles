@@ -1,4 +1,4 @@
-<h1><picture><source media="(prefers-color-scheme: dark)" srcset="brand/lockup-dark.svg"><img src="brand/lockup-light.svg" alt="Filamend" height="64"></picture></h1>
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-dark.svg"><img src="brand/wordmark-light.svg" alt="Filamend" height="92"></picture></h1>
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-eikelandin-db61a2?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/eikelandin)
 [![CI](https://github.com/filamend/filamend/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/filamend/filamend/actions/workflows/ci.yml)
@@ -28,7 +28,7 @@ The zip is attached to each [release](https://github.com/filamend/filamend/relea
 | `scripts/build.sh` | Generate into `out/` and install into Bambu Studio |
 | `scripts/release.sh` | Build the release files into `dist/` (`--publish` creates the GitHub release) |
 | `tests/` | pytest tests, `check.sh` (the generated output against the golden files in `tests/golden/`) |
-| `brand/` | The logo: mark (the spliced f), wordmark and lockup in light, dark and one color, favicons, avatar and social preview |
+| `brand/` | The logo: mark (the spliced f), wordmark and stacked lockup in light, dark and one color, favicons, avatar and social preview |
 | `scripts/logo/` | Builds `brand/`: `uv run scripts/logo/generate.py` (needs `rsvg-convert` from librsvg) |
 
 ## Build your own
@@ -63,6 +63,6 @@ zizmor runs its online audits only when `GH_TOKEN`, `GITHUB_TOKEN` or `ZIZMOR_GI
 |---|---|
 | Code, docs, the docs site and the manifest schema (`src/`, `scripts/`, `tests/` except `tests/golden/`, `docs/`, `site/`, `schemas/`, workflows) | GNU Affero General Public License, version 3 or (at your option) any later version (AGPL-3.0-or-later), see [LICENSE](LICENSE). The GitHub Octicons icon paths in `site/src/components/RepoWidget.tsx` are MIT, see [LICENSES/MIT.txt](LICENSES/MIT.txt) |
 | Data (`config/`), the generated presets in the release zip and their copy in `tests/golden/`, `manifest.json` and `SHA256SUMS` | [CC0 1.0](LICENSES/CC0-1.0.txt) |
-| The Filamend name and logo (`brand/`) | All rights reserved, see [LICENSES/LicenseRef-Brand.txt](LICENSES/LicenseRef-Brand.txt). The logo generator in `scripts/logo/` is code (AGPL-3.0-or-later); its font, Figtree, is [OFL-1.1](LICENSES/OFL-1.1.txt) |
+| The Filamend name and logo (`brand/`) and the logo generator (`scripts/logo/generate.py`) | All rights reserved, see [LICENSES/LicenseRef-Brand.txt](LICENSES/LicenseRef-Brand.txt). Its fonts, Figtree and Instrument Sans in `scripts/logo/`, are [OFL-1.1](LICENSES/OFL-1.1.txt) |
 
 `REUSE.toml` states the license of every file. Third-party material keeps its license: the presets name the slicers' stock presets as their parents and do not copy them, and values taken from makers' data sheets, the slicers' stock profiles and filament databases are cited, not relicensed. v0.2.0 and earlier releases stay MIT for their code, docs and schema.
