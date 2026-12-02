@@ -2,6 +2,14 @@
 
 The presets are Bambu Studio user presets for the Bambu Lab H3C. Each one inherits a stock H3C preset by name and stores only the values set here; everything else shows as inherited, so vendor updates still reach you. The data lives in `config/h3c.json` and `config/filaments.json`, and the tables on this page are generated from it (`src/docs.py`). Every preset is listed by name in [catalog.md](catalog.md).
 
+## What the presets aim for
+
+The presets keep Bambu's H3C tuning and change only what a print style or a spool needs. No preset sets a speed, an acceleration, a fan value or a flow limit, so prints run as fast as with Bambu's stock presets. The presets don't slow prints down for quality.
+
+- The filament presets replace the generic temperatures and density with the maker's numbers for that spool.
+- Strong costs print time and filament for more walls, denser infill and thicker shells, so parts take more load.
+- MM-Support costs print time and filament for filament changes and the prime tower. In return, the part's underside prints on a solid interface that it doesn't bond to.
+
 ## What is in each zip
 
 <!-- generated: zips -->
@@ -16,7 +24,7 @@ There are no printer presets: choose the stock `Bambu Lab H3C <size> nozzle` pri
 
 ## Print presets
 
-Print speeds, accelerations and cooling stay at the H3C stock values. Each style changes only the keys below on the stock default print preset of its nozzle:
+Each style changes only the keys below on the stock default print preset of its nozzle:
 
 <!-- generated: parents -->
 
@@ -41,10 +49,63 @@ Print speeds, accelerations and cooling stay at the H3C stock values. Each style
 
 <!-- end generated -->
 
-- **Strong**: more walls, 40 % gyroid infill and thicker top and bottom shells, for parts that carry load.
-- **MM-Support**: normal supports with the base in the object's own filament and the interface layers from filament 2, for example PLA under PETG, with zero Z gap; the stock prime tower stays on. Use it when two materials that do not bond print together.
+Names read `<layer>mm <style> @H3C <nozzle>`, for example `0.20mm Strong MM-Support @H3C 0.4`. `Strong MM-Support` applies both styles. Each value is written once per hotend slot of the stock preset (Standard, High Flow and TPU 2.85 mm), so every hotend gets it.
 
-Names read `<layer>mm <style> @H3C <nozzle>`, for example `0.20mm Strong MM-Support @H3C 0.4`. Each value is written once per hotend slot of the stock preset (Standard, High Flow and TPU 2.85 mm), so every hotend gets it.
+The stock values below are from the stock profiles of the Bambu Studio release in the [README](https://github.com/filamend/filamend/blob/main/README.md); `uv run python src/resolve.py BBL "<preset>" <setting>` prints any of them. What a setting does is from Bambu Studio's source at that release: [`PrintConfig.cpp`](https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintConfig.cpp) and [`SupportParameters.hpp`](https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/Support/SupportParameters.hpp).
+
+### Strong
+
+Strong is for parts that carry load. Values are per nozzle, 0.2 / 0.4 / 0.6 / 0.8:
+
+| Setting | Bambu stock | Strong |
+|---|---|---|
+| `wall_loops` | 4 / 2 / 2 / 2 | 5 / 5 / 4 / 3 |
+| `sparse_infill_density` | 15% | 40% |
+| `sparse_infill_pattern` | grid | gyroid |
+| `top_shell_thickness` (mm) | 0.8 / 1.0 / 0.8 / 0.8 | 1.0 / 1.4 / 1.6 / 1.8 |
+| `bottom_shell_thickness` (mm) | 0 | 0.8 / 1.2 / 1.2 / 1.4 |
+
+Bambu Studio adds top and bottom layers until a shell reaches its thickness. With the 0.4 nozzle at 0.2 mm layers, that gives 7 top layers instead of 5 and 6 bottom layers instead of 3. Expect longer prints and more filament than with the stock preset. The reason recorded for the style is load-bearing parts; no reason is recorded for the individual numbers.
+
+### MM-Support
+
+MM-Support prints supports whose interface, the layers that touch the part, comes from a second filament that doesn't bond to the part. Examples are a PLA interface under a PETG part, or HIPS under ASA. The interface touches the part with no gap, so the underside prints onto a solid surface, and the support still comes off because the two materials don't stick to each other.
+
+Choose it when a supported surface matters and you can load a second filament that doesn't bond to the part's material. With only one filament, use the stock preset or Strong: at zero gap, support in the part's own material fuses to the part.
+
+The values are the same for every nozzle, except the stock Z distances, which are 0.1 mm on the 0.2 nozzle and 0.2 mm on the others.
+
+| Setting | Bambu stock | MM-Support | What it does | Reason |
+|---|---|---|---|---|
+| `enable_support` | 0 | 1 | Generates supports | Supports are what the style is for |
+| `support_type` | tree(auto) | normal(auto) | Normal supports instead of tree supports, placed automatically | Reason not recorded |
+| `support_interface_filament` | 0 (the part's filament) | 2 | Prints the interface with filament 2 of the project | An interface that doesn't bond to the part |
+| `support_top_z_distance` | 0.1 or 0.2 | 0 | No gap between the interface and the part above it | The CC3D HIPS notes call for a breakaway interface at 0 mm gap |
+| `support_bottom_z_distance` | 0.1 or 0.2 | 0 | No gap where support stands on the part | As above |
+| `support_interface_spacing` | 0.5 | 0 | Solid interface layers | Reason not recorded |
+| `support_interface_top_layers` | 2 | 3 | Interface layers under the part | Reason not recorded |
+| `support_interface_bottom_layers` | 2 | 3 | Interface layers where support stands on the part | Reason not recorded |
+| `support_interface_pattern` | auto | rectilinear_interlaced | Same lines as auto: Bambu Studio prints both as rectilinear | Reason not recorded |
+| `support_base_pattern` | default | rectilinear-grid | Grid base; default gives normal supports a rectilinear base | Reason not recorded |
+| `support_object_xy_distance` (mm) | 0.35 | 0.3 | Support sits 0.05 mm closer to the part's sides | Reason not recorded |
+| `independent_support_layer_height` | not set (Bambu Studio default 1) | 0 | Support layers keep the part's layer heights. Bambu Studio also forces this while the prime tower is on | Reason not recorded |
+
+MM-Support leaves these at stock:
+
+- The support base: `support_filament` stays 0, so the base prints in the part's filament and only the interface uses filament 2.
+- The prime tower: on, 60 mm wide. Bambu Studio prints it only when the plate uses more than one filament.
+- Flushing volumes: no preset sets them. The values in Bambu Studio's flushing volumes dialog for the project apply.
+
+To use it in Bambu Studio:
+
+1. Choose the `Bambu Lab H3C <size> nozzle` printer and a `MM-Support` or `Strong MM-Support` print preset.
+2. Make the interface material filament 2 in the project's filament list, and give the part a different filament.
+3. Slice and check the preview: the interface in filament 2, the prime tower, and the estimated time and filament.
+4. When you send the job, map filament 2 to the spool that holds it.
+
+Every layer that has interface needs at least one filament change. Each change adds time, and the purge and the prime tower use filament, so a part with interface on many layers takes longer and wastes more filament than with the stock preset. The slice preview shows both.
+
+The preset doesn't check that the two materials separate. Try a new pair on a small part first. For HIPS under ASA, the CC3D HIPS notes advise dropping the HIPS temperature toward 245 C if it fuses to the ASA.
 
 ## Filament presets
 
@@ -74,7 +135,21 @@ Third-party filaments without an H3C stock preset. Each preset inherits the H3C 
 
 <!-- end generated -->
 
-Each preset sets the maker's nozzle temperatures and range, and the density where a source gives it. Every other value, the chamber target included, comes from the H3C Generic parent, unless a data sheet or a filament database (named in the preset's notes) gives a number. ASA heats the chamber to the stock 60 C; HIPS keeps the stock chamber off. A job heats the chamber to the highest target among its filaments, so an ASA part with HIPS support prints at 60 C. The Notes tab carries the maker's data sheet values and drying advice.
+Each preset sets the maker's nozzle temperatures and range, the density where a source gives it, and the maker as `filament_vendor`. Compared with the Generic parents, which hold the same values on every nozzle for these settings (a dash keeps the Generic value):
+
+| Filament | Generic parent | Nozzle C | First layer C | Range C | Density g/cm³ |
+|---|---|---|---|---|---|
+| SUNLU PLA+ 2.0 HQ | PLA | 220 → 215 | - | 190-240 → 205-245 | 1.24 → 1.21 |
+| SUNLU PLA Matte HQ | PLA | 220 → 215 | - | 190-240 → 205-245 | 1.24 → 1.31 |
+| SUNLU PETG 2.0 HQ | PETG | 255 → 240 | 255 → 245 | 220-270 → 230-270 | 1.27 → 1.22 |
+| eSUN PETG HQ | PETG | 255 → 245 | 255 → 245 | 220-270 → 230-260 | - |
+| SUNLU HS Matte PETG HQ | PETG HF | 220 → 245 | 220 → 250 | 220-270 → 240-260 | - |
+| CC3D HIPS HQ | HIPS | 240 → 250 | 240 → 250 | 220-270 → 240-260 | 1.06 → 1.04 |
+| Anycubic ASA HQ | ASA | 260 → 265 | 260 → 265 | 240-280 → 260-280 | 1.04 → 1.09 |
+| SUNLU ASA HQ | ASA | - | - | 240-280 → 250-280 | - |
+| SUNLU TPU 95A HQ | TPU | 230 → 220 | 230 → 225 | 200-250 → 190-230 | 1.24 → 1.21 |
+
+The temperatures and ranges come from the maker's data sheet named in each preset's notes, and the densities from that data sheet or the filament database named there. No reason is recorded for where each temperature sits inside the maker's range, or for the first layer running 5 C hotter on some filaments. Every other value, the chamber target included, comes from the H3C Generic parent, unless a data sheet or a filament database (named in the preset's notes) gives a number. ASA heats the chamber to the stock 60 C; HIPS keeps the stock chamber off. A job heats the chamber to the highest target among its filaments, so an ASA part with HIPS support prints at 60 C. The Notes tab carries the maker's data sheet values and drying advice.
 
 ## Limits
 

@@ -12,7 +12,7 @@ v0.1.0 and earlier targeted the Snapmaker U1, Bambu Lab P2S and Qidi X-Max 4; th
 
 ## Download
 
-The zip is attached to each [release](https://github.com/filamend/filamend/releases/latest): [docs/install.md](docs/install.md). What the presets set: [docs/profiles.md](docs/profiles.md). Every preset: [docs/catalog.md](docs/catalog.md).
+The zip is attached to each [release](https://github.com/filamend/filamend/releases/latest): [docs/install.md](docs/install.md). What the presets set, how they differ from Bambu's stock presets and when to use MM-Support: [docs/profiles.md](docs/profiles.md). Every preset: [docs/catalog.md](docs/catalog.md).
 
 ## Layout
 
