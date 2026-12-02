@@ -5,6 +5,8 @@ Every preset in the release zips, generated from the tables by `src/docs.py`. Wh
 
 ## Bambu Studio: `filamend-bambu-<version>.zip` (CC0-1.0)
 
+Up to v0.2.0 the zip is named `slicer-profiles-bambu-<version>.zip`.
+
 ### Print presets (12)
 
 - 0.10mm MM-Support @H3C 0.2

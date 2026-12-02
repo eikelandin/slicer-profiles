@@ -7,7 +7,7 @@
   "additionalProperties": false,
   "required": ["format", "schema_version", "version", "commit", "generated_at", "slicers", "printers", "artifacts", "presets"],
   "properties": {
-    "format": { "const": "filamend-release" },
+    "format": { "enum": ["filamend-release", "slicer-profiles-release"], "description": "slicer-profiles-release up to v0.2.0, before the rename." },
     "schema_version": { "const": 1 },
     "version": { "type": "string", "pattern": "^v\\d+\\.\\d+\\.\\d+$" },
     "commit": { "$ref": "#/$defs/commit" },
@@ -42,7 +42,7 @@
         "properties": {
           "kind": { "enum": ["presets", "schema", "notice"] },
           "name": { "type": "string", "pattern": "^[\\w.-]+$" },
-          "url": { "type": "string", "pattern": "^https://github\\.com/filamend/filamend/releases/download/" },
+          "url": { "type": "string", "pattern": "^https://github\\.com/(filamend/filamend|ESchuderer/slicer-profiles)/releases/download/" },
           "sha256": { "$ref": "#/$defs/sha256" },
           "size": { "type": "integer", "minimum": 0 }
         }

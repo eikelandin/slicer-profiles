@@ -50,6 +50,15 @@ def test_zip_entries_are_normalized(out: Path, tmp_path: Path) -> None:
     assert {i.external_attr >> 16 for i in infos} == {0o100644}
 
 
+def test_schema_accepts_manifests_from_before_the_rename(out: Path, tmp_path: Path) -> None:
+    manifest = release.build("v0.2.0", COMMIT, EPOCH, out, tmp_path / "d")
+    schema = cast("dict[str, object]", json.loads(release.SCHEMA.read_text(encoding="utf-8")))
+    manifest["format"] = "slicer-profiles-release"
+    for artifact in cast("list[dict[str, object]]", manifest["artifacts"]):
+        artifact["url"] = str(artifact["url"]).replace("filamend/filamend", "ESchuderer/slicer-profiles")
+    jsonschema.validate(manifest, schema)
+
+
 def test_manifest_validates_and_describes_presets(out: Path, tmp_path: Path) -> None:
     manifest = release.build("v0.2.0", COMMIT, EPOCH, out, tmp_path / "d")
     schema = cast("dict[str, object]", json.loads(release.SCHEMA.read_text(encoding="utf-8")))

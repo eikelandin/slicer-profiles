@@ -1,6 +1,6 @@
 # Install the presets
 
-Download `filamend-bambu-<version>.zip` from the [latest release](https://github.com/filamend/filamend/releases/latest) and import it into Bambu Studio. It holds the print and filament presets for the Bambu Lab H3C; every preset is listed in [catalog.md](catalog.md), and `NOTICE.md` in the release names its license.
+Download `slicer-profiles-bambu-v0.2.0.zip` (releases from v0.3.0 on: `filamend-bambu-<version>.zip`) from the [latest release](https://github.com/filamend/filamend/releases/latest) and import it into Bambu Studio. It holds the print and filament presets for the Bambu Lab H3C; every preset is listed in [catalog.md](catalog.md), and `NOTICE.md` in the release names its license.
 
 ## Check the download
 
@@ -22,7 +22,7 @@ If the import refuses the zip, close Bambu Studio, unzip into its user preset fo
 
 ```
 cd ~/.config/BambuStudio/user/default
-unzip -o ~/Downloads/filamend-bambu-v0.2.0.zip
+unzip -o ~/Downloads/slicer-profiles-bambu-v0.2.0.zip
 ```
 
 ## After the import
