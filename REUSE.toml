@@ -22,6 +22,7 @@ path = [
     ".gitignore",
     "REUSE.toml",
     ".coderabbit.yaml",
+    "cedarloom.json",
     "site/scripts/**",
     "site/package.json",
     "site/package-lock.json",
