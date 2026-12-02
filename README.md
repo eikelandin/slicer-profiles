@@ -26,7 +26,8 @@ The zip is attached to each [release](https://github.com/filamend/filamend/relea
 | `src/fetch.py`, `src/targets.py` | Fetch and read the pinned stock profiles |
 | `src/lint.py`, `src/install.py`, `src/release.py`, `src/docs.py` | lint (no G-code, post-processing or printer address in a preset), install guard, release files, generated docs |
 | `scripts/build.sh` | Generate into `out/` and install into Bambu Studio |
-| `scripts/release.sh` | Build the release files into `dist/` (`--publish` creates the GitHub release) |
+| `scripts/release.sh` | Build the release files into `dist/` |
+| `release-please-config.json`, `.release-please-manifest.json`, `.github/workflows/release.yml` | Releases: [Release](#release) |
 | `tests/` | pytest tests, `check.sh` (the generated output against the golden files in `tests/golden/`) |
 | `brand/` | The logo: the mark (the spliced f), the wordmark and the lockup (mark and wordmark side by side) in light, dark and one color, favicons, avatar and social preview |
 | `scripts/logo/` | Builds `brand/`: `uv run scripts/logo/generate.py` (needs `rsvg-convert` from librsvg) |
@@ -56,6 +57,16 @@ uv run shellcheck scripts/*.sh tests/*.sh && uv run actionlint && uv run zizmor 
 zizmor runs its online audits only when `GH_TOKEN`, `GITHUB_TOKEN` or `ZIZMOR_GITHUB_TOKEN` is set ([operating modes](https://docs.zizmor.sh/usage/#operating-modes)); CI sets `GH_TOKEN`.
 
 `uv run python src/fetch.py` fetches the stock profiles pinned in `upstream.lock.toml` (only their JSON files, checked against the locked commit, tree and index version) into `~/.cache/filamend/upstream`. Before the rename to Filamend, the variables were `SLICER_PROFILES_BAMBU` and `SLICER_PROFILES_CACHE` and the cache was `~/.cache/slicer-profiles/upstream`: rename any you set, and delete the old cache folder. `tests/check.sh` fetches them, regenerates every preset and compares it with the readable golden files in `tests/golden/`; CI runs it, so no slicer has to be installed. After an intended change, run `tests/check.sh --update` and review `git diff tests/golden`.
+
+## Release
+
+Releases come from CI; the maintainer only merges the release pull request.
+
+1. [release-please](https://github.com/googleapis/release-please) keeps one release pull request open from the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) on `main`: it sets the version in `pyproject.toml`, `uv.lock` and `.release-please-manifest.json` and adds the changelog to `CHANGELOG.md`. Only commits of the types the changelog shows (`feat`, `fix`, `perf`, `revert`, `docs`) and breaking changes make a release; the hidden types (`refactor`, `test`, `build`, `ci`, `chore`, `style`) alone make none (`release-please-config.json`). Before 1.0.0, a `feat` or breaking commit raises the minor version, any other the patch version. The pull request runs the same required checks as any other.
+2. Merging it creates the tag `v<x.y.z>` and the GitHub release with that changelog.
+3. The release then runs the `assets` job of `.github/workflows/release.yml`: it checks that the tag names a commit on `main` and that `pyproject.toml` carries the tag's version, builds the release files with `scripts/release.sh v<x.y.z>` and attaches them to the release. Rerunning the job replaces them with identical files.
+
+`scripts/release.sh vX.Y.Z` builds the same files locally into `dist/` from `git archive HEAD` (commit first). release-please runs as the org's release GitHub App (repository variable `RELEASE_APP_CLIENT_ID`, secret `RELEASE_APP_PRIVATE_KEY` of the environment `release`), since a pull request opened with `GITHUB_TOKEN` starts no checks ([GitHub docs](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow)).
 
 ## License
 

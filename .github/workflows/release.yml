@@ -1,0 +1,89 @@
+name: Release
+# release-please keeps one release pull request open from the Conventional Commits on main (release-please-config.json).
+# Merging it creates the tag v<x.y.z> and its GitHub release; that release event runs `assets`, which builds the
+# release files of the tagged commit with scripts/release.sh and attaches them. release-please runs as the org's release
+# GitHub App (variable RELEASE_APP_CLIENT_ID, secret RELEASE_APP_PRIVATE_KEY of the environment `release`): a pull
+# request opened with GITHUB_TOKEN starts no checks, and a release created with it starts no `release` run.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+permissions: {}
+defaults:
+  run:
+    shell: bash
+jobs:
+  release-please:
+    if: github.event_name == 'push' && github.repository == 'filamend/filamend'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # A later push must not cancel the run of the release merge.
+    concurrency:
+      group: release-please
+      cancel-in-progress: false
+    # The App's private key is a secret of this environment (deployment branch main only), so a workflow pushed on
+    # another branch cannot read it.
+    environment: release
+    permissions: {}
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  # Also runs for a release created by hand; a rerun replaces the files with identical ones.
+  assets:
+    if: github.event_name == 'release' && github.repository == 'filamend/filamend'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: release-assets-${{ github.event.release.tag_name }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: The tag names a commit on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          status=$(gh api "repos/$REPO/compare/$SHA...main" --jq .status)
+          case "$status" in
+            ahead | identical) ;;
+            *) echo "::error::$TAG names $SHA, which is not on main (compare: $status)"; exit 1 ;;
+          esac
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: The tagged commit carries the version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')
+          if [ "v$version" != "$TAG" ]; then echo "::error::pyproject.toml has version $version, the tag is $TAG"; exit 1; fi
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - name: Build the release files
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: scripts/release.sh "$TAG"
+      - name: Attach them to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$REPO"

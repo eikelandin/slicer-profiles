@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Build the release files of the current commit into dist/: the preset zips (no printer addresses), NOTICE.md,
 # manifest.json with its schema, and SHA256SUMS. Two runs on one commit give identical files.
-#   scripts/release.sh v0.2.0                              build only
-#   scripts/release.sh v0.2.0 --publish NOTES.md           also create the GitHub release from a clean main
+#   scripts/release.sh v0.2.0
 # Builds from the stock tree pinned in upstream.lock.toml, fetched by src/fetch.py (network on the first run).
+# The release workflow (.github/workflows/release.yml) runs it for each release and attaches dist/ to it.
 set -euo pipefail
-version=${1:?usage: scripts/release.sh vX.Y.Z [--publish NOTES.md]}
+# The version only: publishing is the release workflow's step.
+[[ $# -eq 1 ]] || { echo "usage: scripts/release.sh vX.Y.Z" >&2; exit 64; }
+version=$1
 [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "version must look like v1.2.3" >&2; exit 64; }
 cd "$(dirname "$0")/.."
 commit=$(git rev-parse HEAD)
@@ -22,10 +24,3 @@ uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/lint.py" "$tmp/w/
 rm -rf dist
 uv run --project "$tmp/w" --locked --no-dev python "$tmp/w/src/release.py" "$version" "$commit" "$epoch" "$tmp/w/out" dist
 ls -l dist
-if [[ "${2:-}" == "--publish" ]]; then
-  notes=${3:?--publish needs the release notes file}
-  [[ "$(git branch --show-current)" == main && -z "$(git status --porcelain)" ]] || { echo "Publish from a clean main." >&2; exit 1; }
-  git fetch --quiet origin main
-  [[ "$(git rev-parse origin/main)" == "$commit" ]] || { echo "The release must be built from the tip of origin/main." >&2; exit 1; }
-  gh release create "$version" dist/* --target "$commit" --title "$version" --notes-file "$notes"
-fi
