@@ -47,3 +47,18 @@ path = ["config/**", "tests/golden/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 eikelandin"
 SPDX-License-Identifier = "CC0-1.0"
+
+# The Filamend name and logo artwork, and the logo generator, which embeds the logo geometry: no open license
+# (LICENSES/LicenseRef-Brand.txt).
+[[annotations]]
+path = ["brand/**", "scripts/logo/generate.py"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 eikelandin"
+SPDX-License-Identifier = "LicenseRef-Brand"
+
+# Nunito, the logo's font (https://github.com/googlefonts/nunito), and its license text.
+[[annotations]]
+path = ["scripts/logo/Nunito*.ttf", "scripts/logo/OFL-Nunito.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 The Nunito Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
