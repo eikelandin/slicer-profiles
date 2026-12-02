@@ -126,13 +126,13 @@ def test_inheritance_cycle_is_an_error(tmp_path: Path) -> None:
 
 
 def test_source_takes_the_pinned_tree_before_the_installed_app(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.delenv("SLICER_PROFILES_BAMBU", raising=False)
-    monkeypatch.setenv("SLICER_PROFILES_CACHE", str(tmp_path))
+    monkeypatch.delenv("FILAMEND_BAMBU", raising=False)
+    monkeypatch.setenv("FILAMEND_CACHE", str(tmp_path))
     pinned = fetch.tree_dir(targets.load()["bambu"]) / fetch.PROFILES
     pinned.mkdir(parents=True)
     assert resolve.source("bambu") == pinned
 
 
 def test_source_prefers_the_environment(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    monkeypatch.setenv("SLICER_PROFILES_BAMBU", str(tmp_path))
+    monkeypatch.setenv("FILAMEND_BAMBU", str(tmp_path))
     assert resolve.source("bambu") == tmp_path

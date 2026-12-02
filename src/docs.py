@@ -73,7 +73,8 @@ def catalog() -> str:
     """Return docs/catalog.md."""
     parts = [CATALOG_INTRO]
     zips = contents()
-    parts.append(f"\n## {APP}: `slicer-profiles-{SLICER}-<version>.zip` ({APP_LICENSE})\n")
+    parts.append(f"\n## {APP}: `filamend-{SLICER}-<version>.zip` ({APP_LICENSE})\n")
+    parts.append(f"\nUp to v0.2.0 the zip is named `slicer-profiles-{SLICER}-<version>.zip`.\n")
     for kind, title in (("process", "Print presets"), ("filament", "Filament presets")):
         parts.append(f"\n### {title} ({len(zips[kind])})\n\n")
         parts.append("".join(f"- {n}\n" for n in zips[kind]))

@@ -48,7 +48,7 @@ def read_manifest(app: str, state: Path = STATE) -> Manifest | None:
     lines = legacy.read_text(encoding="utf-8").splitlines()
     dest = next((line.removeprefix("#dest=") for line in lines if line.startswith("#dest=")), "")
     files = {line: "" for line in lines if line and not line.startswith("#")}
-    return Manifest(format="slicer-profiles-install", schema_version=1, dest=dest, files=files)
+    return Manifest(format="filamend-install", schema_version=1, dest=dest, files=files)
 
 
 def _diff(before: str, after: str, rel: str) -> str:
@@ -98,7 +98,7 @@ def install(app: str, src: Path, dest: Path, state: Path = STATE) -> int:
             target.parent.mkdir(parents=True, exist_ok=True)
             _ = shutil.copyfile(path, target)
         files[rel] = sha256(path)
-    manifest = Manifest(format="slicer-profiles-install", schema_version=1, dest=str(dest), files=files)
+    manifest = Manifest(format="filamend-install", schema_version=1, dest=str(dest), files=files)
     _ = (state / f"{app}.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     (state / f"{app}.txt").unlink(missing_ok=True)
     if dest.name != "default":

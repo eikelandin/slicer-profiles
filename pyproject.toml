@@ -1,5 +1,5 @@
 [project]
-name = "slicer-profiles"
+name = "filamend"
 version = "0.2.0"
 description = "Bambu Studio user presets for the Bambu Lab H3C, generated from data on the stock parents."
 readme = "README.md"

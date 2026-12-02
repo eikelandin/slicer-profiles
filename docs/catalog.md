@@ -3,7 +3,9 @@
 Every preset in the release zips, generated from the tables by `src/docs.py`. What the presets set:
 [profiles.md](profiles.md). Install: [install.md](install.md).
 
-## Bambu Studio: `slicer-profiles-bambu-<version>.zip` (CC0-1.0)
+## Bambu Studio: `filamend-bambu-<version>.zip` (CC0-1.0)
+
+Up to v0.2.0 the zip is named `slicer-profiles-bambu-<version>.zip`.
 
 ### Print presets (12)
 

@@ -13,7 +13,7 @@ Until E3 passes, `NOTICE.md` ships beside the zip as a release file, not inside 
 App: Bambu Studio at the version in the README, with the stock Bambu Lab H3C printer added for the 0.2, 0.4, 0.6 and 0.8 mm nozzles (the import skips a preset whose stock parent it cannot find). Log out of any Bambu account first: logged in, the app syncs user presets to the account's cloud (`GUI_App::start_sync_user_preset`), so restoring the folder no longer undoes the import, and Yes to All overwrites the cloud copies of earlier presets with the same names.
 
 1. Build the release files: `scripts/release.sh v0.2.0` (files in `dist/`).
-2. Make the second test zip: `cp dist/slicer-profiles-bambu-v0.2.0.zip /tmp/e3-notice.zip && zip -j /tmp/e3-notice.zip dist/NOTICE.md`.
+2. Make the second test zip: `cp dist/filamend-bambu-v0.2.0.zip /tmp/e3-notice.zip && zip -j /tmp/e3-notice.zip dist/NOTICE.md`.
 3. Close Bambu Studio and copy its user preset folder (see [install.md](install.md)) somewhere safe.
 4. Start it, choose File > Import > Import Configs and select the plain zip. If it asks to overwrite a preset of an earlier install with the same name, choose Yes to All and note it. Note the "Import result" message and whether `0.20mm Strong @H3C 0.4` and `SUNLU PLA+ 2.0 HQ` show for the H3C 0.4 nozzle printer.
 5. Import `/tmp/e3-notice.zip` the same way, with Yes to All at the overwrite prompt (the presets of step 4 exist now). Note the message and whether it is accepted, refused or the extra file ignored.
