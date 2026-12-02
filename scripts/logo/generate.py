@@ -27,9 +27,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 HERE = pathlib.Path(__file__).resolve().parent
 NAME = "Filamend"
-TAGLINE = "Slicer presets for third-party filaments, generated from a few tables"
 WORD_FONT = ("Nunito[wght].ttf", {"wght": 600})
-TAGLINE_FONT = ("Nunito[wght].ttf", {"wght": 600})
 MARK_SCALE = 1.35  # the mark's height in the lockup, in ascender heights of the word
 
 # The mark in a 100-unit box: three round-capped strokes. The splice line rises to the right under the bar; the
@@ -243,17 +241,12 @@ def icon(px: int, radius: float) -> str:
 
 
 def social() -> str:
-    """Return the 1280 x 640 repository social preview: the lockup with the tagline under it, on white."""
+    """Return the 1280 x 640 repository social preview: the lockup centered on white, its ink box in the middle."""
     body, (x0, y0, x1, y1) = _lockup("light")
     k = 760 / (x1 - x0)
-    h = k * (y1 - y0)
-    top = (640 - h) / 2 - 44
-    logo = f'<g transform="translate({640 - k * (x0 + x1) / 2:.2f} {top - k * y0:.2f}) scale({k:.5f})">{body}</g>'
-    tag = Line(TAGLINE, TAGLINE_FONT)
-    s = 34 / tag.upm
-    place = f"translate({640 - tag.advance * s / 2:.2f} {top + h + 80:.2f}) scale({s:.5f})"
-    text = f'<path fill="{PALETTE["word"][0]}" transform="{place}" d="{tag.path()}"/>'
-    return _doc("0 0 1280 640", f'<rect width="1280" height="640" fill="{GROUND["light"]}"/>{logo}{text}')
+    tx, ty = 640 - k * (x0 + x1) / 2, 320 - k * (y0 + y1) / 2
+    logo = f'<g transform="translate({tx:.2f} {ty:.2f}) scale({k:.5f})">{body}</g>'
+    return _doc("0 0 1280 640", f'<rect width="1280" height="640" fill="{GROUND["light"]}"/>{logo}')
 
 
 def raster(svg: str, px_w: int, px_h: int) -> bytes:
