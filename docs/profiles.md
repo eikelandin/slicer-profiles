@@ -149,7 +149,36 @@ Each preset sets the maker's nozzle temperatures and range, the density where a 
 | SUNLU ASA HQ | ASA | - | - | 240-280 → 250-280 | - |
 | SUNLU TPU 95A HQ | TPU | 230 → 220 | 230 → 225 | 200-250 → 190-230 | 1.24 → 1.21 |
 
-The temperatures and ranges come from the maker's data sheet named in each preset's notes, and the densities from that data sheet or the filament database named there. No reason is recorded for where each temperature sits inside the maker's range, or for the first layer running 5 C hotter on some filaments. Every other value, the chamber target included, comes from the H3C Generic parent, unless a data sheet or a filament database (named in the preset's notes) gives a number. ASA heats the chamber to the stock 60 C; HIPS keeps the stock chamber off. A job heats the chamber to the highest target among its filaments, so an ASA part with HIPS support prints at 60 C. The Notes tab carries the maker's data sheet values and drying advice.
+The temperatures and ranges come from the maker's data sheet named in each preset's notes, and the densities from that data sheet or the filament database named there. Where a maker ties its temperatures to print speeds, [Temperature and print speed](#temperature-and-print-speed) gives the reason for the value; for the other filaments, no reason is recorded for where each temperature sits inside the maker's range. No reason is recorded for the first layer running 5 C hotter on some filaments. Every other value, the chamber target included, comes from the H3C Generic parent, unless a data sheet or a filament database (named in the preset's notes) gives a number. ASA heats the chamber to the stock 60 C; HIPS keeps the stock chamber off. A job heats the chamber to the highest target among its filaments, so an ASA part with HIPS support prints at 60 C. The Notes tab carries the maker's data sheet values and drying advice.
+
+### Temperature and print speed
+
+Some makers give one temperature band for slow printing and a hotter one for fast printing. The presets keep the stock print speeds, so the band that applies depends on how fast the stock presets actually print.
+
+The filament's flow limit (`filament_max_volumetric_speed`) caps the speed: Bambu Studio slows any line whose flow would pass it. The fastest a line can print is the flow limit divided by the line's cross-section, which Bambu Studio takes as `h × (w − 0.215 h)` for layer height `h` and line width `w` ([`Flow.cpp`](https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/Flow.cpp#L235-L241)). With the stock presets:
+
+| Nozzle | Stock print preset: layer, line width | Stock flow limit (mm³/s) | Fastest line (mm/s) |
+|---|---|---|---|
+| 0.2 | 0.10 mm, 0.22 mm | PLA 1.6, PETG 1, ASA 2 | PLA 81, PETG 50, ASA 101 |
+| 0.4 | 0.20 mm, 0.42-0.45 mm | 12 | 147-159 |
+| 0.6 | 0.30 mm, 0.62 mm | 12 | 72 |
+| 0.8 | 0.40 mm, 0.82 mm | 12 | 41 |
+
+So the 0.4 nozzle prints in the makers' fast band, the 0.2 and 0.6 nozzles in the slow band, and the 0.8 nozzle below the slowest band the makers name, where the slow band is the closest guidance. One filament preset serves the 0.4, 0.6 and 0.8 nozzles, so it needs a temperature that fits both bands. The maker's bands meet at one value, and each preset already uses it:
+
+| Filament | Maker's bands | Nozzle C | First layer C | Decision |
+|---|---|---|---|---|
+| SUNLU PLA+ 2.0 HQ | 205-215 C at 50-100 mm/s, 215-245 C at 100-200 mm/s ([SUNLU](https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament)) | 215 | 220 | No change |
+| SUNLU PLA Matte HQ | 205-215 C at 50-100 mm/s, 215-245 C at 100-230 mm/s ([SUNLU](https://www.sunlu.com/products/pla-matte-filament)) | 215 | 220 | No change |
+| SUNLU PETG 2.0 HQ | 230-240 C at 50-100 mm/s, 240-270 C at 100-200 mm/s ([SUNLU](https://www.sunlu.com/products/petg-2.0)) | 240 | 245 | No change |
+| SUNLU ASA HQ | 250-260 C at 50-100 mm/s, 260-280 C at 100-200 mm/s ([SUNLU](https://www.sunlu.com/products/asa-uv-resistant-filament)) | 260 | 260 | No change |
+
+- A hotter temperature would suit the 0.4 nozzle's fast band, but would put the 0.6 and 0.8 nozzles above the slow band.
+- A lower flow limit could keep the 0.4 nozzle under 100 mm/s (about 7.5 mm³/s), but the same limit would slow the 0.6 nozzle to about 45 mm/s and the 0.8 nozzle to about 26 mm/s.
+- The flow limits stay at stock.
+- The first layer prints its walls at 50 mm/s, in the slow band, and its infill on the 0.4 nozzle at 105 mm/s, in the fast band. On PLA and PETG its temperature is 5 C above the slow band and inside the fast band. The makers give no first-layer temperature, so it stays.
+
+Two questions are for a test print to decide: whether the 0.4 nozzle, at the cool end of the fast band, prints better hotter inside that band, and whether the first layer on PLA and PETG prints better at the slow band's top value.
 
 ## Limits
 
