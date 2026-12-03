@@ -103,7 +103,7 @@ To use it in Bambu Studio:
 3. Slice and check the preview: the interface in filament 2, the prime tower, and the estimated time and filament.
 4. When you send the job, map filament 2 to the spool that holds it.
 
-The style needs a second filament in the project, and the preset can't check for one. With only one filament, Bambu Studio falls back to filament 1 for an interface filament the project doesn't have ([`Print.cpp` lines 543-544](https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/Print.cpp#L543-L544); read in the source, not yet seen on a slice). The interface then prints solid, with no gap, in the part's own material, and fuses to the part. The preview in step 3 shows which filament the interface uses.
+The preset can't check that the project has a second filament. With only one, Bambu Studio sets the interface filament to filament 1, because filament 2 doesn't exist ([`PrintObject.cpp` line 3637](https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintObject.cpp#L3637); from the source, unverified on a slice). The solid, zero-gap interface then prints in the part's own material and fuses to the part. The preview in step 3 shows which filament the interface uses.
 
 Every layer that has interface needs at least one filament change. Each change adds time, and the purge and the prime tower use filament, so a part with interface on many layers takes longer and wastes more filament than with the stock preset. The slice preview shows both.
 
