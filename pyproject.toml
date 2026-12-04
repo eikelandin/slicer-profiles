@@ -1,6 +1,6 @@
 [project]
 name = "filamend"
-version = "0.2.0"
+version = "0.3.0"
 description = "Bambu Studio user presets for the Bambu Lab H3C, generated from data on the stock parents."
 readme = "README.md"
 license = "AGPL-3.0-or-later"
