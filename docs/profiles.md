@@ -103,6 +103,8 @@ To use it in Bambu Studio:
 3. Slice and check the preview: the interface in filament 2, the prime tower, and the estimated time and filament.
 4. When you send the job, map filament 2 to the spool that holds it.
 
+The preset can't check that the project has a second filament. With only one, Bambu Studio sets the interface filament to filament 1, because filament 2 doesn't exist ([`PrintObject.cpp` line 3637](https://github.com/bambulab/BambuStudio/blob/v02.09.01.70/src/libslic3r/PrintObject.cpp#L3637); from the source, unverified on a slice). The solid, zero-gap interface then prints in the part's own material and fuses to the part. The preview in step 3 shows which filament the interface uses.
+
 Every layer that has interface needs at least one filament change. Each change adds time, and the purge and the prime tower use filament, so a part with interface on many layers takes longer and wastes more filament than with the stock preset. The slice preview shows both.
 
 The preset doesn't check that the two materials separate. Try a new pair on a small part first. For HIPS under ASA, the CC3D HIPS notes advise dropping the HIPS temperature toward 245 C if it fuses to the ASA.
