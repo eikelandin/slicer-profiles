@@ -28,7 +28,7 @@
     "filament_vendor": [
         "SUNLU"
     ],
-    "filament_notes": "SUNLU TDS: 230-270 C (230-240 at 50-100 mm/s), bed 70-80, density 1.22, HDT 71, retraction 0.8-1.2 mm. Glue as release agent on smooth PEI. Dry 65 C for 10-12 h, new spools too.",
+    "filament_notes": "SUNLU TDS: 230-270 C (230-240 at 50-100 mm/s, 240-270 at 100-200), bed 70-80, density 1.22, HDT 71, retraction 0.8-1.2 mm. Glue as release agent on smooth PEI. Dry 65 C for 10-12 h, new spools too.",
     "compatible_printers": [
         "Bambu Lab H3C 0.2 nozzle"
     ]

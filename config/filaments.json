@@ -1,7 +1,7 @@
 {
   "SUNLU PLA+ 2.0 HQ": {
     "material": "PLA",
-    "notes": "SUNLU TDS: 205-245 C (205-215 at 50-100 mm/s), bed 50-60, HDT 56, Vicat 54. Dry 45-50 C for 8-12 h (never 55). Density 1.21: OrcaFilamentLibrary SUNLU PLA+ 2.0 @base (OrcaSlicer 2.4.2).",
+    "notes": "SUNLU TDS: 205-245 C (205-215 at 50-100 mm/s, 215-245 at 100-200), bed 50-60, HDT 56, Vicat 54. Dry 45-50 C for 8-12 h (never 55). Density 1.21: OrcaFilamentLibrary SUNLU PLA+ 2.0 @base (OrcaSlicer 2.4.2).",
     "s": {
       "nozzle_temperature": 215,
       "nozzle_temperature_initial_layer": 220,
@@ -13,7 +13,7 @@
   },
   "SUNLU PLA Matte HQ": {
     "material": "PLA",
-    "notes": "SUNLU TDS: 205-245 C (205-215 at 50-100 mm/s), bed 50-60, density 1.31. Decorative or light-duty (39 MPa). Dry 50 C for 6-8 h.",
+    "notes": "SUNLU TDS: 205-245 C (205-215 at 50-100 mm/s, 215-245 at 100-230), bed 50-60, density 1.31. Decorative or light-duty (39 MPa). Dry 50 C for 6-8 h.",
     "s": {
       "nozzle_temperature": 215,
       "nozzle_temperature_initial_layer": 220,
@@ -25,7 +25,7 @@
   },
   "SUNLU PETG 2.0 HQ": {
     "material": "PETG",
-    "notes": "SUNLU TDS: 230-270 C (230-240 at 50-100 mm/s), bed 70-80, density 1.22, HDT 71, retraction 0.8-1.2 mm. Glue as release agent on smooth PEI. Dry 65 C for 10-12 h, new spools too.",
+    "notes": "SUNLU TDS: 230-270 C (230-240 at 50-100 mm/s, 240-270 at 100-200), bed 70-80, density 1.22, HDT 71, retraction 0.8-1.2 mm. Glue as release agent on smooth PEI. Dry 65 C for 10-12 h, new spools too.",
     "s": {
       "nozzle_temperature": 240,
       "nozzle_temperature_initial_layer": 245,
