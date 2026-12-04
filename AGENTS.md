@@ -9,6 +9,7 @@
 - Agents never run the install form of `scripts/build.sh` (without `--no-install` it writes into the Bambu Studio preset folder): that stays with the owner. A release publishes when the owner merges the release pull request (`.github/workflows/release.yml`); agents never merge it and never create a release or a `v*` tag. Agents never add the `cl:ready-for-agent` label themselves.
 - Changed-files check, run before every push (the CI jobs `python`, `repository` and `generate`; add `npm run build` in `site/` when `site/` or `docs/` changed):
   `uv run ruff check && uv run ruff format --check && uv run basedpyright && uv run pytest && uv run shellcheck scripts/*.sh tests/*.sh && uv run actionlint && uv run zizmor --format=github .github && uv run typos && uv run reuse lint && uv run python -c 'import json, sys; [json.load(open(f)) for f in sys.argv[1:]]' config/*.json && tests/check.sh && scripts/release.sh v0.0.0`
+- When a check fails, fix the cause. Skip, delete or loosen a check only when the user asks.
 
 <!-- cedarloom start -->
 - Before changing this repository, working on its issues or pull requests, or researching two or more items: load `cl-workflow:workflow` when the cl-workflow plugin is installed, except `/cl-workflow:lite`, whose gate loads it.
